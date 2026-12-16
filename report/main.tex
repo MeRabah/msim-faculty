@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{automata,positioning,arrows.meta,calc}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{../figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\captionsetup{font=small,labelfont=bf}
+
+% things the group must still complete (visible in the PDF on purpose)
+\newcommand{\todo}[1]{\par\noindent\fcolorbox{orange}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{TO DO (group):} #1}}\par}
+
+% all numbers in the text come from the scripts
+\InputIfFileExists{generated/w1_data_macros.tex}{}{}
+\InputIfFileExists{generated/w2_input_analysis_macros.tex}{}{}
+\InputIfFileExists{generated/w2_lambda_macros.tex}{}{}
+\InputIfFileExists{generated/w2_markov_macros.tex}{}{}
+\InputIfFileExists{generated/w3_queues_macros.tex}{}{}
+\InputIfFileExists{generated/w3_oplaws_macros.tex}{}{}
+\InputIfFileExists{generated/w3_petri_macros.tex}{}{}
+\InputIfFileExists{generated/w4_rng_macros.tex}{}{}
+\InputIfFileExists{generated/w4_variates_macros.tex}{}{}
+\InputIfFileExists{generated/w4_co2_macros.tex}{}{}
+\InputIfFileExists{generated/w4_verification_macros.tex}{}{}
+\InputIfFileExists{generated/w5_replications_macros.tex}{}{}
+\InputIfFileExists{generated/w5_welch_macros.tex}{}{}
+\InputIfFileExists{generated/w5_validation_macros.tex}{}{}
+\InputIfFileExists{generated/w5_scenarios_macros.tex}{}{}
+\InputIfFileExists{generated/w5_sensitivity_macros.tex}{}{}
+
+\newcommand{\gen}[1]{\input{generated/#1}}
+
+\title{\textbf{Simulating the Faculty}\\[4pt]
+\large Arrivals and occupation of classrooms, labs and services\\[2pt]
+\normalsize Modeling and Simulation -- Course project 2026--2027}
+\author{
+Rabah Messai (coordinator) \and [Member B -- name] \and [Member C -- name]\\[6pt]
+\small University Ferhat ABBAS S\'etif 1 -- Faculty of Sciences -- Department of Computer Science\\
+\small Supervisor: Ghizlane KHABABA, PhD}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We build a performance model of the faculty over one working day (7:30--18:00) to answer the
+administration's questions on presence, room occupation, waiting times and ventilation.
+Inputs are described by probability laws and a Markov chain of student movements; each service is first
+approximated by a classical queue (M/M/$c$, M/M/1/$K$, Erlang B) and the sharing of a lab is analysed with a
+Petri net and its CTMC. A discrete-event simulator (SimPy) combines time-varying arrivals, the timetable,
+movements and the services, together with a continuous CO$_2$ sub-model solved with Euler and RK4. The
+simulator is verified on a traced small case and validated against the analytical models
+(\valInside{} of \valTotal{} confidence intervals contain the exact values). With \nReps{} replications
+(and \nStageTwo{} for the noisiest measures), the peak presence is about \basePeakPresent{} people at
+\tPeakClock, the library is full during a fraction \baseLibFullFrac{} of the day, and the noon cafeteria wait is close to one
+minute but triples with 20\% more students. Closing one lab makes free access fail for
+\scLabClosedLabBlockProb{} of the students. A classroom of 40 needs about \qMin{}~m$^3$/h of fresh air,
+i.e.\ windows open.
+\end{abstract}
+\tableofcontents
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_system}
+\input{sections/02b_fsm}
+\input{sections/03_input}
+\input{sections/03b_lambda}
+\input{sections/03c_markov}
+\input{sections/04a_queues}
+\input{sections/04b_oplaws}
+\input{sections/04c_petri}
+\input{sections/05a_simulator}
+\input{sections/05b_rng_tests}
+\input{sections/05c_co2}
+\input{sections/06a_verification}
+\input{sections/06b_validation}
+\input{sections/07a_output}
+\input{sections/07b_scenarios}
+\input{sections/08_tools}
+\input{sections/09_recommendations}
+\appendix
+\input{sections/10_appendix}
+
+\end{document}

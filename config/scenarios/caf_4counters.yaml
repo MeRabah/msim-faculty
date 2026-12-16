@@ -1,0 +1,3 @@
+name: Cafeteria 4 counters
+overrides:
+  cafeteria: {counters: 4}

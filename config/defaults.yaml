@@ -1,0 +1,105 @@
+# Base-case parameters for the faculty model.
+# Time unit: minutes since midnight (7:30 = 450, 18:00 = 1080).
+# Every value is tagged: [default] = project default table, [assumed] = group assumption,
+# [measured] = replace with Week 1 measurements when available.
+
+day:
+  start: 450            # 7:30  [default]
+  end: 1080             # 18:00 [default]
+  sessions:             # six 1h30 sessions [default]
+    - [480, 570]        # 8:00-9:30
+    - [580, 670]        # 9:40-11:10
+    - [680, 770]        # 11:20-12:50
+    - [780, 870]        # 13:00-14:30
+    - [880, 970]        # 14:40-16:10
+    - [980, 1070]       # 16:20-17:50
+
+population:
+  students: 1200        # [default]
+  teachers: 80          # [default]
+
+rooms:
+  amphitheaters: {count: 4, seats: 200}   # [default]
+  classrooms: {count: 12, seats: 40}      # [default]
+  labs: {count: 3, computers: 30}         # [default]
+  library_seats: 80                       # [default]
+  # Rooms reserved per session slot (6 slots) [assumed: typical L3/M1 timetable]
+  amphi_reserved: [3, 3, 2, 1, 2, 1]
+  classroom_reserved: [10, 11, 9, 6, 8, 4]
+
+entrance:
+  # Piecewise-constant arrival rate lambda(t) in people/min [default]
+  breaks: [450, 480, 570, 680, 780, 880, 1080]
+  rates: [15, 3, 4, 3, 5, 1]
+  scale: 1.0            # scenario multiplier
+
+stay:
+  # Time spent in the faculty, minutes: Normal(300, 90) truncated at 60 [default]
+  mean: 300
+  sd: 90
+  min: 60
+
+markov:
+  states: [C, L, B, F, O]   # Classroom, Lab, Library, Cafeteria, Outdoor
+  step: 30                  # minutes between moves [default]
+  P:                        # [default]
+    - [0.60, 0.10, 0.10, 0.10, 0.10]
+    - [0.20, 0.50, 0.10, 0.10, 0.10]
+    - [0.30, 0.10, 0.40, 0.10, 0.10]
+    - [0.40, 0.10, 0.10, 0.30, 0.10]
+    - [0.40, 0.10, 0.15, 0.15, 0.20]
+  pi0: [0, 0, 0, 0, 1]      # everybody enters through outdoor spaces [default]
+
+cafeteria:
+  counters: 3               # [default]
+  peak_window: [690, 810]   # 11:30-13:30 [default]
+  peak_rate: 2.0            # students/min [default]
+  offpeak_rate: 0.3         # students/min [default]
+  service_mean: 1.2         # min, exponential [default]
+  scale: 1.0
+
+printer:
+  servers: 1                # [default]
+  rate: 0.4                 # jobs/min [default]
+  service_mean: 2.0         # min, exponential [default]
+  K: 10                     # max jobs in system [default]
+  scale: 1.0
+
+labs:
+  free_rate: 0.5            # free-access students/min [default]
+  session_mean: 45          # min, exponential [default]
+  # Timetabled lab sessions: slot indices (0..5) per lab [assumed]
+  timetable:
+    - [0, 1, 3]
+    - [1, 2, 4]
+    - [0, 3, 5]
+  closed: []                # list of closed lab indices (scenario)
+  scale: 1.0
+
+timetable_shift:
+  fraction: 0.0             # fraction of groups shifted (scenario)
+  minutes: 30
+
+air:
+  volume: 200               # m3 [default]
+  co2_per_student: 0.018    # m3/h [default]
+  outdoor_ppm: 420          # [default]
+  q_min: 100                # m3/h closed windows [default]
+  q_max: 1500               # m3/h open windows [default]
+  limit_ppm: 1000           # [default]
+  students: 40              # [default]
+  duration: 90              # min [default]
+
+petri:
+  # Rates (per minute) for the stochastic Petri net of one lab [assumed]
+  request_session: 0.0111   # a group asks for the lab about every 90 min
+  start_session: 0.2        # technician setup ~5 min
+  end_session: 0.0111       # session lasts 90 min
+  student_arrival: 0.5      # free-access arrival
+  start_free: 1.0           # ~1 min to sit down
+  end_free: 0.0222          # 45 min free use
+
+sim:
+  sample_every: 5           # min between statistic snapshots
+  replications: 20
+  base_seed: 20262027

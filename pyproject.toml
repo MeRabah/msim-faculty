@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msim"
+version = "1.0.0"
+description = "Modeling and Simulation project: simulating the faculty (UFAS1 2026-2027)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "matplotlib", "simpy", "pyyaml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

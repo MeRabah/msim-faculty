@@ -1,0 +1,3 @@
+name: Exam week printing (+50% jobs)
+overrides:
+  printer: {scale: 1.5}

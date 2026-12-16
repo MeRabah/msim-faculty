@@ -1,0 +1,3 @@
+name: One lab closed
+overrides:
+  labs: {closed: [2]}

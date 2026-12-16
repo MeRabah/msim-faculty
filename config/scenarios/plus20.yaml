@@ -1,0 +1,6 @@
+name: +20% students
+overrides:
+  entrance: {scale: 1.2}
+  cafeteria: {scale: 1.2}
+  printer: {scale: 1.2}
+  labs: {scale: 1.2}
