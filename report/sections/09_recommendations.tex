@@ -1,0 +1,33 @@
+% owner: A (coordinator)
+\section{Recommendations and limits}\label{sec:reco}
+\subsection{Recommendations to the administration}
+\begin{enumerate}
+\item \textbf{Cafeteria}: the present 3 counters are sufficient (noon wait about \scBaseCafWaitPeak{} min) but the
+cafeteria is at $\rho=0.8$ and very sensitive to demand: with 20\% more students the wait triples. Plan a
+\textbf{fourth counter from 11:30 to 13:30} as soon as enrolment grows (wait \scCafCountersCafWaitPeak{} min).
+Shifting half of the groups by 30 minutes helps a little and costs nothing.
+\item \textbf{Library}: it is the most saturated resource (full during a fraction \baseLibFullFrac{} of the day, about
+\baseLibRejects{} refusals per day). Open an additional reading room (a free classroom: teaching seats are only
+\baseSeatOccMean{} occupied) during the busiest hours (Table~\ref{tab:hourly}).
+\item \textbf{Labs}: avoid closing a lab during the semester; if maintenance is necessary, do it when the
+timetable has at most one session per slot, or during holidays (blocking would reach \scLabClosedLabBlockProb).
+Announce the next session on the door of the lab: about a fifth of the free-access users are asked to leave.
+\item \textbf{Printer}: increase the queue capacity to $K=\prKmin$ (rejection below 1\%) and add a second
+printer during exam weeks (rejection \scExamWeekPrRejectProb{} otherwise).
+\item \textbf{Ventilation}: a classroom of 40 students needs about \qMin{} m$^3$/h, i.e.\ windows open; with
+closed windows the 1\,000 ppm limit is exceeded after \tLimitClosed{} minutes. Open the windows during the whole
+session or limit the occupation of the 200 m$^3$ rooms.
+\end{enumerate}
+
+\subsection{Limits of the study}
+\begin{itemize}
+\item Several inputs are default or assumed values (Table~\ref{tab:sources}); the Week 1 measurements cover one
+day and a few hours only.
+\item The interpretation of the arrival table as entrance passages (Section~\ref{sec:system}) affects the presence
+numbers but not the services, which have their own rates.
+\item Movements follow a homogeneous Markov chain: in reality they depend on the timetable and on the hour (more
+cafeteria at noon). Services are fed by their own arrival processes and not by the movements.
+\item No balking or reneging at the cafeteria (people leaving a long queue), no breakdowns of computers or of the
+printer, teachers not modelled separately.
+\item The CO$_2$ model assumes perfect mixing and constant ventilation.
+\end{itemize}

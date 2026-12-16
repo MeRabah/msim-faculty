@@ -1,0 +1,34 @@
+% owner: A (coordinator)
+\section{Logbook}\label{app:logbook}
+\todo{Each member fills in his own lines every week (who did what, hours). The grade can be adjusted
+individually from this logbook. Copy the final version of \texttt{LOGBOOK.md} here.}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{clp{8.5cm}r}\toprule
+Week & Member & Work done & Hours \\\midrule
+1 & Rabah Messai & & \\
+1 & [Member B] & & \\
+1 & [Member C] & & \\
+\multicolumn{4}{c}{\dots} \\
+6 & [Member C] & & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{How to run the code}\label{app:run}
+\begin{verbatim}
+git clone https://github.com/MeRabah/msim-faculty.git
+cd msim-faculty
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e .            # numpy, scipy, matplotlib, simpy, pyyaml
+pip install pytest
+python -m pytest            # unit tests
+python scripts/run_all.py   # all results, about 3 minutes
+python scripts/run_all.py w3   # only the Week 3 scripts
+cd report && latexmk -pdf main.tex
+\end{verbatim}
+Every figure is \texttt{figures/<script>.pdf}, every table \texttt{report/generated/<script>.tex}, every number
+in the text a macro defined in \texttt{report/generated/<script>\_macros.tex}. Seeds are fixed in
+\texttt{config/defaults.yaml} (\texttt{base\_seed}) and in the scripts. The graphs of Sections~\ref{sec:input}
+and \ref{sec:analytic} need Graphviz (\texttt{dot}); without it the \texttt{.dot} files are still written.
+The dashboard is \texttt{dashboard/index.html}.
