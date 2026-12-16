@@ -1,0 +1,19 @@
+% owner: A (coordinator)
+\subsection{Operational laws on the observations}\label{sec:oplaws}
+The operational laws hold for any observation period, without probabilistic assumptions. On the cafeteria
+record (source: \opSource{}, $A=\opA$ customers observed during $T=\opT$ min):
+\begin{itemize}
+\item \textbf{Utilisation law} $U=XS/c$: throughput $X=\opX$/min, mean service $S=\opS$ min, so
+$U=\opULaw$, identical to the busy time divided by $cT$ ($\opU$);
+\item \textbf{Little's law} $L=XW$: with $W=\opW$ min, $XW=\opLLittle$, to compare with the time-average
+number in the system measured directly from the record, $L=\opLMeas$.
+\end{itemize}
+Table~\ref{tab:oplaws} compares these values with the M/M/3 model fed with the observed rates and with the
+default rates.
+\gen{w3_oplaws}
+The laws are verified up to edge effects (customers still in the system at the end of the record). The
+differences with the M/M/$c$ model come from (i) the short observation: 30--60 minutes of a transient
+regime that starts with an empty queue, whereas M/M/$c$ gives the steady state; (ii) the sampling variability
+of $\hat\lambda$ and $\hat S$ with few customers; (iii) the model assumptions (exponential services, FCFS,
+no balking). This is why the simulator, not the M/M/$c$ formula, is used for the time-varying noon peak.
+\todo{Rewrite this paragraph once the real measurements are in: comment on the actual gaps.}
