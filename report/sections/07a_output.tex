@@ -1,0 +1,55 @@
+% owner: A (coordinator)
+\section{Experiments and results}\label{sec:exp}
+
+\subsection{Type of analysis}
+\begin{itemize}
+\item One day of the faculty starts empty at 7:30 and ends empty at 18:00: it is a \textbf{terminating}
+simulation. Measures such as the peak presence, the number of library refusals or the mean wait at noon are
+defined \emph{for the day}; they are estimated from independent replications (one day = one observation), and
+there is no warm-up to remove.
+\item The noon cafeteria, viewed as a queue with constant arrival rate, has a \textbf{steady state}. To compare
+with the M/M/$c$ value (and in general to study the long-run regime of a service) we use long runs and remove
+the initial transient (Section~\ref{sec:welch}).
+\end{itemize}
+
+\subsection{Replications and confidence intervals}
+We ran $n=\nReps$ independent replications of the base day (seeds fixed). For a measure $Y$ with sample mean
+$\bar Y$ and standard deviation $s$, the 95\% confidence interval is $\bar Y\pm t_{n-1,0.975}\,s/\sqrt n$
+(Table~\ref{tab:ci}). The number of replications needed for a half-width $\varepsilon$ is the smallest $n$ with
+$t_{n-1,0.975}\,s/\sqrt n\le\varepsilon$; with a relative precision of 2--10\%, it ranges from about ten
+(presence, lab utilisation) to several hundred for the cafeteria waits, whose distribution over days is very
+skewed (a few days with a long queue).
+\gen{w5_ci}
+
+Since one day takes 0.1 s, we ran a second stage with $n=\nStageTwo$ replications and new seeds
+(Table~\ref{tab:stage2}). The precision then reaches the target, except where the pilot underestimated $s$
+(a classic limit of the two-stage method). The noon wait is $\cafWaitPeakStageTwo\pm\cafWaitPeakStageTwoHalf$ min
+and the printer rejection probability $\prRejectStageTwo\pm\prRejectStageTwoHalf$.
+\gen{w5_stage2}
+
+\paragraph{Presence and occupation (Q1).} Figure~\ref{fig:presence} and Table~\ref{tab:hourly} show the number of
+people per location. Presence rises quickly after 7:30, reaches a first plateau around 1\,100 at noon and its
+peak of $\basePeakPresent\pm\basePeakPresentHalf$ at about \tPeakClock, then decreases. On average
+$\arrivalsMean\pm\arrivalsHalf$ entries are simulated per day, as expected. During sessions, students in classrooms occupy
+\baseSeatOccMean{} of all teaching seats on average: rooms are not the bottleneck.
+The library is full during a fraction \baseLibFullFrac{} of the day and refuses about \baseLibRejects{} moves,
+which confirms the Markov chain prediction. The labs are used \baseLabUtilMean{} of the time on average.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{w5_presence.pdf}
+\caption{People present by location over the day: mean and 95\% band of the replications.}\label{fig:presence}
+\end{figure}
+\gen{w5_hourly}
+
+\subsection{Warm-up of the cafeteria: Welch's method}\label{sec:welch}
+We simulated the cafeteria with $\lambda=2$/min constant, 3 counters, starting empty, for \welchT{} minutes and
+\welchReps{} replications, computed the mean wait of the customers arriving in each \welchBatch-minute batch,
+averaged over the replications and smoothed with a centred moving average of window $w$
+(Figure~\ref{fig:welch}). The curve rises from 0 and stabilises around the M/M/3 value; it enters the $\pm10\%$
+band around its long-run level after about \welchRaw{} minutes. With a safety margin we take a warm-up of
+\textbf{\warmup{} minutes}. Note that the real noon peak lasts only 120 minutes: the cafeteria never reaches
+steady state at noon, which is why the simulated noon wait ($\approx1$ min) is below the M/M/3 value
+($\cafWq$ min). For the noon peak the terminating analysis is the relevant one.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\linewidth]{w5_welch.pdf}
+\caption{Welch's method for the cafeteria (left: whole run; right: zoom).}\label{fig:welch}
+\end{figure}
