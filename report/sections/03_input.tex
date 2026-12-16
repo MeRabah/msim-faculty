@@ -1,0 +1,34 @@
+% owner: A (coordinator)
+\section{Input data analysis}\label{sec:input}
+
+\subsection{Interarrival and service times}
+The interarrival times at the entrance (source: \srcInter{}) and the service times at the cafeteria
+(source: \srcServ{}) are summarised below. For an exponential law the coefficient of variation is 1, which is
+a first hint before any test.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Series & $n$ & mean (s) & variance (s$^2$) & CV \\\midrule
+Entrance interarrival & \nInter & \meanInter & \varInter & \cvInter \\
+Cafeteria service & \nServ & \meanServ & \varServ & \cvServ \\\bottomrule
+\end{tabular}
+\end{center}
+
+We fitted three candidate laws by maximum likelihood and tested them at $\alpha=0.05$
+(Table~\ref{tab:fits}, Figure~\ref{fig:fits}). The $\chi^2$ test uses $k$ equiprobable classes (at least 5
+expected values per class) with $k-1-p$ degrees of freedom, $p$ being the number of estimated parameters.
+Because the parameters are estimated from the same data, the classical K--S critical values are
+conservative (Lilliefors correction); a rejection is therefore reliable, an acceptance a little optimistic.
+The exponential law is accepted by both tests for both series; normal and uniform laws are rejected.
+This supports the Poisson arrival process and exponential services used in the queueing models.
+
+\gen{w2_fits}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\linewidth]{w2_fits.pdf}
+\caption{Histograms and fitted densities.}\label{fig:fits}
+\end{figure}
+
+\paragraph{Counts by 5-minute intervals.} From the counts (source: \srcCounts{}) the estimated rate is
+\rateEarly{}/min between 7:30 and 8:00 and \rateLate{}/min between 8:00 and 8:30, to compare with the default
+15 and 3/min. The index of dispersion (variance/mean of the counts) is \dispEarly{} and \dispLate{};
+a Poisson process gives 1. Values far above 1 would indicate groups arriving together (buses).
