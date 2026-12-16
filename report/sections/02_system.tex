@@ -1,0 +1,77 @@
+% owner: A (coordinator)
+\section{System description and assumptions}\label{sec:system}
+
+\subsection{Boundaries, entities and resources}
+The model covers one working day from 7:30 to 18:00 with six sessions of 1h30
+(8:00, 9:40, 11:20, 13:00, 14:40, 16:20). Inside the model: the entrance, teaching rooms, the three labs,
+the library, the cafeteria and the printer. Outside: transport, other faculties, the content of the
+courses.
+
+\begin{itemize}
+\item \textbf{Entities}: students and teachers (``visitors''), cafeteria customers, print jobs,
+free-access lab users, groups having a timetabled lab session.
+\item \textbf{Resources}: 4 amphitheaters (200 seats) and 12 classrooms (40 seats) reserved by the
+timetable; 3 labs of 30 computers; a library of 80 seats; 3 cafeteria counters; 1 printer accepting at most
+10 jobs.
+\item \textbf{Events}: arrival at the entrance, start/end of a session, move between locations, arrival at /
+start of service at / departure from a service, rejection (printer full, library full, no computer),
+departure from the faculty.
+\item \textbf{State variables}: number of people per location $(n_C,n_L,n_B,n_F,n_O)$, number present,
+cafeteria queue and busy counters, jobs at the printer, busy computers per lab, lab in session or not,
+CO$_2$ concentration of a classroom.
+\end{itemize}
+
+\paragraph{Classification.} The system is \emph{dynamic} (its state changes over the day),
+\emph{stochastic} (arrivals, service times and movements are random) and mostly \emph{discrete}: the state
+changes only at event times (an arrival, an end of service). The air quality is the exception: $C(t)$ changes
+\emph{continuously}, so it is modelled by a differential equation (Section~\ref{sec:co2}). The whole model is
+therefore a discrete-event model with a continuous sub-model. The day has a natural start and end, so it is a
+\emph{terminating} system; the noon cafeteria can be studied in steady state (Section~\ref{sec:exp}).
+
+\subsection{Data sources}
+Table~\ref{tab:sources} gives every input value and its origin, as required.
+\gen{w1_sources}
+
+\paragraph{Consistency of the default arrival table.} Integrating the default rates over the day gives
+\entranceTotal{} entries, for a population of \populationTotal{} students and teachers, and the stay
+duration ($\mathcal N(5\,\text{h},1.5\,\text{h})$) cannot be combined with one entry per person.
+We therefore interpret the table as \emph{entrance passages}: a person can enter several times (after lunch
+outside, between sessions), and each passage is simulated as a visit with its own duration. This keeps the
+measured quantity (people crossing the entrance) and the default values, but it means that ``visitors''
+are not distinct persons; the peak presence obtained (about \basePeakPresent{}) is consistent with the
+900 students assumed present in Week 2.
+\todo{Check this interpretation with the counts at the entrance (do people re-enter?). If not, scale the rates
+by the ratio population/\entranceTotal{} in \texttt{config/defaults.yaml} and rerun.}
+
+\subsection{Data collection plan}
+Each member made at least one measurement (templates in \texttt{data/measured/}):
+\begin{enumerate}
+\item entrance: arrival times recorded one by one for 30 minutes, and counts by 5-minute intervals between
+7:30 and 8:30 (\texttt{entrance\_timestamps.csv}, \texttt{entrance\_counts\_5min.csv});
+\item cafeteria: arrival, start and end of service of 20 consecutive customers at noon
+(\texttt{cafeteria\_service.csv});
+\item library and one lab: occupied seats / busy computers every 15 minutes
+(files \texttt{library\_occupancy} and \texttt{lab\_occupancy}).
+\end{enumerate}
+\todo{Type the real measurements into \texttt{data/measured/*.csv} and run \texttt{python scripts/run\_all.py}.
+Until then, Sections~\ref{sec:input}, \ref{sec:oplaws} and \ref{sec:vsmeasured} use a \emph{synthetic placeholder}
+generated from the default table (each table says which source was used).}
+
+\subsection{Simplifying assumptions}
+\begin{enumerate}[label=A\arabic*.]
+\item Students do not change room during a session; movements happen every 30 minutes on a common grid
+(7:30, 8:00, \dots), as in the Markov chain of Week 2.
+\item Every visitor enters through the outdoor spaces ($\pi(0)=(0,0,0,0,1)$) and leaves at the latest at 18:00.
+\item Students and teachers are not distinguished in the presence counts.
+\item The cafeteria, the printer and free access to labs receive the arrival rates of the default table,
+independently of the movement chain (these rates were measured per service).
+\item A lab session uses all 30 computers; free access is possible only in a lab without a session;
+a free-access user leaves when the next session of the lab starts.
+\item A student who finds no free computer leaves (no waiting): M/M/$c$/$c$ behaviour.
+\item A student who wants to go to the library when its 80 seats are taken goes outdoors instead.
+\item The printer refuses a job when 10 jobs are waiting or printing; services are FCFS.
+\item The lab timetable (3 sessions per lab and per day) and the number of reserved rooms per session are
+assumptions (Table~\ref{tab:sources}).
+\item A classroom's CO$_2$ starts at the outdoor level (room aired between sessions), the 40 students stay the
+whole session and the ventilation is constant.
+\end{enumerate}

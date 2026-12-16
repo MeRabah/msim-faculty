@@ -1,0 +1,47 @@
+% owner: A (coordinator)
+\section{Introduction}
+
+Every morning several hundred students and teachers enter the faculty within a few minutes, then spread over
+amphitheaters, classrooms, computer labs, the library, the cafeteria and the printing service. Some of
+these resources are saturated at given hours (labs, cafeteria at noon, printer before exams) while others
+stay empty. The administration asked for a \emph{performance model} of the faculty that can answer
+``what if'' questions before any decision is taken.
+
+\paragraph{Questions of the study.}
+\begin{enumerate}[label=Q\arabic*.]
+\item How many people are present, hour by hour, and what is the occupation rate of each type of room?
+\item How long do students wait at the cafeteria, at the printer, and for a free computer?
+\item What happens with 20\% more students, one lab closed, one more cafeteria counter, or half of the
+timetable shifted by 30 minutes?
+\item Is the air in a full classroom acceptable during a 1h30 session, and how much ventilation is needed?
+\end{enumerate}
+
+\paragraph{Performance metrics.} Table~\ref{tab:metrics} links each question to the measures we estimate.
+
+\begin{table}[htbp]\centering\small
+\caption{Questions and the metrics that answer them.}\label{tab:metrics}
+\begin{tabular}{lp{5.2cm}p{6.2cm}}\toprule
+Q & Metric & Definition / unit \\\midrule
+Q1 & Number present $N(t)$, by location & people, sampled every 5 min \\
+Q1 & Occupation rate & busy seats (or computers) / capacity \\
+Q1 & Library full fraction, refusals & share of the day with 80/80 seats used; refused moves \\
+Q2 & Waiting time $W_q$, response time $W$ & minutes, per customer \\
+Q2 & $P(\text{wait})$, queue length $L_q$, max queue & probability; customers \\
+Q2 & Loss / blocking probability & rejected jobs or students / arrivals \\
+Q3 & Differences vs.\ base case & paired 95\% confidence intervals \\
+Q4 & CO$_2$ concentration $C(t)$, minimal ventilation $Q^*$ & ppm (limit 1000); m$^3$/h \\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Method.} The study follows the steps of the course: description of the system and data
+(Section~\ref{sec:system}), input modelling (Section~\ref{sec:input}), analytical models used as fast
+references (Section~\ref{sec:analytic}), a discrete-event simulator with a continuous sub-model
+(Section~\ref{sec:sim}), verification and validation (Section~\ref{sec:vv}), experiments
+(Section~\ref{sec:exp}), comparison of tools and techniques (Section~\ref{sec:tools}) and recommendations
+(Section~\ref{sec:reco}). Every number, table and figure of this report is produced by a script of the
+repository with fixed seeds (Appendix~\ref{app:run}); no value is typed by hand.
+
+\paragraph{Use of AI tools.} As required by the project rules, we declare that an AI assistant
+(Claude, Anthropic) was used to help write code and draft parts of this report.
+\todo{Describe precisely how the AI assistant was used and how each member checked and understood the
+part they present (the oral questions can cover any part of the code).}

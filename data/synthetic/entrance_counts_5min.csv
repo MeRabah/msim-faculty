@@ -1,0 +1,13 @@
+date,observer,gate,interval_start,count
+2026-12-20,synthetic,main,07:30,68
+2026-12-20,synthetic,main,07:35,71
+2026-12-20,synthetic,main,07:40,65
+2026-12-20,synthetic,main,07:45,85
+2026-12-20,synthetic,main,07:50,83
+2026-12-20,synthetic,main,07:55,85
+2026-12-20,synthetic,main,08:00,9
+2026-12-20,synthetic,main,08:05,12
+2026-12-20,synthetic,main,08:10,17
+2026-12-20,synthetic,main,08:15,16
+2026-12-20,synthetic,main,08:20,29
+2026-12-20,synthetic,main,08:25,17
