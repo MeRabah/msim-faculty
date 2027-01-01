@@ -7,8 +7,8 @@ Course project of Ghizlane KHABABA, PhD — University Ferhat ABBAS Sétif 1.
 | Member | Role | Owns |
 |---|---|---|
 | Rabah Messai | Coordinator, data & statistics | data, fitting & tests, operational laws, RNG tests, output analysis, report assembly |
-| [Member B] | Analytical models | FSMs, λ(t), M/M/c, M/M/1/K, Erlang B, CO₂ model, validation, JMT |
-| [Member C] | Simulation code | Markov chain, Petri net/SPN, LCG & variates, SimPy simulator, verification, scenarios, dashboard |
+| Slimane Atamna | Analytical models | FSMs, λ(t), M/M/c, M/M/1/K, Erlang B, CO₂ model, validation, JMT |
+| Zinedine Bouzrara | Simulation code | Markov chain, Petri net/SPN, LCG & variates, SimPy simulator, verification, scenarios, dashboard |
 
 ## Install
 
@@ -73,7 +73,3 @@ docs/            notes (JMT instructions)
 
 ## Working rules
 See [CONTRIBUTING.md](CONTRIBUTING.md) and keep [LOGBOOK.md](LOGBOOK.md) up to date.
-
-## Use of AI tools
-An AI assistant (Claude, Anthropic) was used to help write code and report drafts. This is declared in the
-report as required by the project rules; every member must be able to explain any part of the code.
